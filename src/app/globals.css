@@ -1,0 +1,230 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: 'Inter', system-ui, sans-serif;
+  
+  /* Ultra-Premium 4-Layer Surface System */
+  --surface-base: #ffffff;           /* Layer 0: Pure white base */
+  --surface-content: #f9fafb;        /* Layer 1: Content surfaces */
+  --surface-elevated: #f5f7fa;       /* Layer 2: Elevated components */
+  --surface-focus: #f0f4f9;          /* Layer 3: Focus/interaction surfaces */
+  
+  /* Micro-Gradient Tonal System (2-3% contrast) */
+  --surface-alt: #f9fafb;
+  --surface-subtle: #f5f7fa;
+  --surface-raised: #f0f4f9;
+  --tone-1: #fafbfc;
+  --tone-2: #f6f8fa;
+  --tone-3: #f0f4f9;
+  --tone-4: #e5e9f0;
+  
+  /* Text Hierarchy - Elite */
+  --text-primary: #0f172a;           /* Nearly black, not pure black */
+  --text-secondary: #334155;
+  --text-tertiary: #64748b;
+  --text-muted: #94a3b8;
+  --text-disabled: #cbd5e1;
+  
+  /* Primary Brand - Strategic Accent */
+  --accent-primary: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-active: #1e40af;
+  --accent-focus: #3b82f6;
+  
+  /* Status Colors - Authoritative */
+  --status-success: #10b981;
+  --status-warning: #f59e0b;
+  --status-error: #ef4444;
+  --status-info: #0ea5e9;
+  
+  /* Shadow Palette - Extremely Subtle */
+  --shadow-xs: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.04), 0 1px 2px -1px rgba(0, 0, 0, 0.02);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.03);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.06), 0 4px 6px -2px rgba(0, 0, 0, 0.03);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: linear-gradient(180deg, #fafbfc 0%, #f6f8fa 100%);
+  color: var(--text-primary);
+  font-family: var(--font-inter);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ULTRA-PREMIUM ELITE UI SYSTEM */
+@layer components {
+  /* 4-Layer Surface Architecture */
+  .surface-base {
+    @apply bg-white;
+  }
+  
+  .surface-content {
+    @apply bg-surface-content border border-slate-100/40;
+  }
+  
+  .surface-elevated {
+    @apply bg-surface-elevated border border-slate-100/50 shadow-card-sm;
+  }
+  
+  .surface-focus {
+    @apply bg-surface-focus border border-slate-100/60 shadow-card-md;
+  }
+  
+  /* Ultra-Premium Text Hierarchy */
+  .text-primary {
+    @apply text-slate-950;
+  }
+  
+  .text-secondary {
+    @apply text-slate-600;
+  }
+  
+  .text-tertiary {
+    @apply text-slate-500;
+  }
+  
+  .text-muted {
+    @apply text-slate-400;
+  }
+  
+  /* Elite Heading Hierarchy - Strong but Calm */
+  .heading-xs {
+    @apply text-xs font-semibold text-slate-950 uppercase tracking-widest;
+  }
+  
+  .heading-sm {
+    @apply text-sm font-bold text-slate-950 tracking-tight;
+  }
+  
+  .heading-base {
+    @apply text-base font-bold text-slate-950 tracking-tight;
+  }
+  
+  .heading-lg {
+    @apply text-lg font-bold text-slate-950 tracking-tight;
+  }
+  
+  .heading-xl {
+    @apply text-2xl font-bold text-slate-950 leading-tight tracking-tight;
+  }
+  
+  .heading-2xl {
+    @apply text-3xl font-bold text-slate-950 leading-tight tracking-tight;
+  }
+  
+  .heading-3xl {
+    @apply text-4xl font-bold text-slate-950 leading-tight tracking-tighter;
+  }
+  
+  /* Elite Primary Button - Solid, Confident, Inner Depth */
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-white bg-blue-600 rounded-xl transition-all duration-150 ease-smooth shadow-inner-sm hover:bg-blue-700 active:bg-blue-800 active:shadow-inner-sm focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-600;
+  }
+
+  .btn-primary:hover {
+    @apply shadow-card-sm;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-6 py-3 font-semibold text-slate-950 bg-white border border-slate-200 rounded-xl transition-all duration-150 ease-smooth hover:bg-slate-50 hover:border-slate-300 shadow-card-sm hover:shadow-card-md active:bg-slate-100;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center px-4 py-2 font-medium text-slate-600 rounded-lg transition-all duration-150 ease-smooth hover:bg-slate-100 hover:text-slate-900;
+  }
+  
+  /* Ultra-Subtle Transitions */
+  .transition-elite {
+    @apply transition-all duration-150 ease-smooth;
+  }
+  
+  .transition-smooth {
+    @apply transition-all duration-200 ease-smooth;
+  }
+  
+  /* Elite Card Depth System - Tonal Separation Primary */
+  .card-subtle {
+    @apply bg-white border border-slate-100 shadow-card-sm;
+  }
+  
+  .card-standard {
+    @apply bg-white border border-slate-100 shadow-card-sm;
+  }
+  
+  .card-elevated {
+    @apply bg-surface-elevated border border-slate-100/50 shadow-card-md;
+  }
+  
+  .card-focus {
+    @apply bg-surface-focus border border-blue-100 shadow-card-lg;
+  }
+  
+  .card-interactive {
+    @apply bg-white border border-slate-100/50 shadow-card-sm transition-all duration-150 ease-smooth hover:shadow-card-md hover:border-slate-100;
+  }
+  
+  /* Data-Dominant UI - Enterprise Tables */
+  .data-cell {
+    @apply px-4 py-3 text-sm font-medium text-slate-900 border-b border-slate-100/50;
+  }
+  
+  .data-header {
+    @apply px-4 py-3 text-xs font-bold text-slate-600 uppercase tracking-wider bg-surface-elevated border-b border-slate-100;
+  }
+  
+  .data-row {
+    @apply border-b border-slate-100/50 hover:bg-slate-50/50 transition-colors duration-150;
+  }
+  
+  /* Status Badges - Authoritative */
+  .badge-success {
+    @apply inline-flex items-center px-3 py-1 rounded-lg bg-green-50 text-green-700 text-xs font-semibold border border-green-200;
+  }
+  
+  .badge-warning {
+    @apply inline-flex items-center px-3 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-semibold border border-amber-200;
+  }
+  
+  .badge-error {
+    @apply inline-flex items-center px-3 py-1 rounded-lg bg-red-50 text-red-700 text-xs font-semibold border border-red-200;
+  }
+  
+  .badge-info {
+    @apply inline-flex items-center px-3 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-semibold border border-blue-200;
+  }
+  
+  /* Form Elements - Professional Users */
+  .form-input {
+    @apply w-full px-4 py-3 border border-slate-200 rounded-lg bg-white text-slate-950 placeholder-slate-400 transition-all duration-150 ease-smooth focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent shadow-card-sm;
+  }
+  
+  .form-textarea {
+    @apply w-full px-4 py-3 border border-slate-200 rounded-lg bg-white text-slate-950 placeholder-slate-400 transition-all duration-150 ease-smooth focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-transparent shadow-card-sm;
+  }
+  
+  .form-label {
+    @apply block text-sm font-semibold text-slate-950 mb-2;
+  }
+  
+  .form-helper {
+    @apply text-xs text-slate-500 mt-1.5;
+  }
+  
+  /* Section containers */
+  .section-container {
+    @apply mx-auto max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
