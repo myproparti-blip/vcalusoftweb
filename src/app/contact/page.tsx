@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, Suspense } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Navbar } from '@/components/navbar'
 import { Footer } from '@/components/footer'
@@ -10,7 +10,7 @@ import { Textarea } from '@/components/ui/textarea'
 import { Card } from '@/components/ui/card'
 import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react'
 
-export default function ContactPage() {
+function ContactFormContent() {
   const searchParams = useSearchParams()
   const [formData, setFormData] = useState({
     name: '',
@@ -226,5 +226,13 @@ export default function ContactPage() {
 
       <Footer />
     </div>
+  )
+}
+
+export default function ContactPage() {
+  return (
+    <Suspense fallback={<div className="w-full min-h-screen bg-slate-50">Loading...</div>}>
+      <ContactFormContent />
+    </Suspense>
   )
 }
